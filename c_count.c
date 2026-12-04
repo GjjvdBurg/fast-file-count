@@ -159,7 +159,7 @@ void count(char *path, struct filecount *counts, bool recursive, bool hidden,
 
 	while((ent = readdir(dir))) {
 		len = strlen(path) + 1 + strlen(ent->d_name);
-		if (len > PATH_MAX) {
+		if (len >= PATH_MAX) {
 			if (!quiet)
 				fprintf(stdout, "path too long (%ld) %s%c%s", 
 						len, path, '/', ent->d_name);
